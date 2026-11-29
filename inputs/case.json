@@ -1,0 +1,245 @@
+{
+  "rooms": {
+    "home": {
+      "bands": {
+        "low": 4,
+        "high": 4
+      },
+      "paths": [
+        "door",
+        "plenum"
+      ]
+    },
+    "other": {
+      "bands": {
+        "low": 5
+      },
+      "paths": [
+        "north"
+      ]
+    }
+  },
+  "bursts": [
+    {
+      "id": "s1",
+      "source": "A",
+      "span": [
+        1,
+        4
+      ],
+      "band": "low"
+    },
+    {
+      "id": "s2",
+      "source": "B",
+      "span": [
+        2,
+        3
+      ],
+      "band": "low"
+    },
+    {
+      "id": "s3",
+      "source": "A",
+      "span": [
+        4,
+        6
+      ],
+      "band": "high"
+    },
+    {
+      "id": "s4",
+      "source": "A",
+      "span": [
+        8,
+        10
+      ],
+      "band": "low"
+    },
+    {
+      "id": "s5",
+      "source": "A",
+      "span": [
+        11,
+        13
+      ],
+      "band": "low"
+    },
+    {
+      "id": "sN",
+      "source": "N",
+      "span": [
+        1,
+        2
+      ],
+      "band": "low",
+      "room": "other"
+    }
+  ],
+  "observations": [
+    [
+      "door",
+      "m1",
+      1,
+      2,
+      "low",
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      "plenum",
+      "m2",
+      2,
+      3,
+      "low",
+      [
+        5,
+        7
+      ]
+    ],
+    [
+      "plenum",
+      "m2",
+      4,
+      6,
+      "high",
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      "plenum",
+      "m3",
+      8,
+      10,
+      "low",
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      "plenum",
+      "m3",
+      11,
+      13,
+      "low",
+      [
+        6,
+        7
+      ]
+    ],
+    [
+      "north",
+      "n1",
+      1,
+      2,
+      "low",
+      [
+        1,
+        2
+      ]
+    ]
+  ],
+  "background": {
+    "door": [
+      0,
+      1
+    ],
+    "plenum": [
+      0,
+      1
+    ],
+    "north": [
+      0,
+      1
+    ]
+  },
+  "events": [
+    [
+      "ask",
+      "home",
+      3
+    ],
+    [
+      "repairActual",
+      "door",
+      7
+    ],
+    [
+      "closeDamper",
+      "plenum",
+      8
+    ],
+    [
+      "trial",
+      "s4",
+      8
+    ],
+    [
+      "reopen",
+      "plenum",
+      10
+    ],
+    [
+      "trial",
+      "s5",
+      11
+    ],
+    [
+      "ask",
+      "home",
+      13
+    ],
+    [
+      "ask",
+      "other",
+      13
+    ]
+  ],
+  "daySlots": [
+    {
+      "id": "d1",
+      "span": [
+        8,
+        10
+      ],
+      "capacity": 1
+    },
+    {
+      "id": "d2",
+      "span": [
+        11,
+        13
+      ],
+      "capacity": 1
+    }
+  ],
+  "control": {
+    "unrelated": "north",
+    "withoutCompetingBurst": "s2",
+    "stableMount": "m3"
+  },
+  "mounts": {
+    "m1": "door",
+    "m2": "plenum",
+    "m3": "plenum",
+    "n1": "north"
+  },
+  "zones": {
+    "home": {
+      "feeds": [
+        "A",
+        "B"
+      ]
+    },
+    "other": {
+      "feeds": [
+        "N"
+      ]
+    }
+  }
+}
